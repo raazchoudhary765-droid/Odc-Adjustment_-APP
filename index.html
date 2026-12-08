@@ -1,122 +1,173 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0c10">
 <title>Clarks Amer - ODC & Comp Off</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--g:#c98f00;--bg:#faf8f3;--c:#fff;--t:#222;--m:#777;--b:#e6dfcf}
-@media(prefers-color-scheme:dark){:root{--bg:#161512;--c:#221f1a;--t:#f1ece0;--m:#a39b88;--b:#3a352b}}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--t)}
-header{background:var(--g);color:#fff;padding:14px 16px;font-weight:700;font-size:18px}
-header small{display:block;font-weight:400;opacity:.9;font-size:12px}
-nav{display:flex;position:sticky;top:0;background:var(--c);border-bottom:1px solid var(--b)}
-nav button{flex:1;padding:12px 4px;border:0;background:none;color:var(--m);font-weight:600;border-bottom:3px solid transparent}
-nav button.on{color:var(--g);border-color:var(--g)}
-main{padding:14px;max-width:760px;margin:auto}section{display:none}section.on{display:block}
-.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:14px;margin-bottom:12px}
-label{display:block;font-size:13px;color:var(--m);margin:10px 0 4px}
-input,select,textarea{width:100%;padding:11px;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t);font-size:16px}
+:root{--g1:#f6d77e;--g2:#d9a521;--g3:#a8780f;--bg:#0b0c10;--c:#15161c;--c2:#1c1e26;--b:#2b2d38;--t:#f4efe2;--m:#9a9484;--red:#e5534b;--grn:#3fb97c;--serif:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--t);background:radial-gradient(900px 400px at 80% -10%,#3a2c0a55,transparent),var(--bg);min-height:100vh;padding-bottom:84px}
+.hdr{display:flex;align-items:center;gap:12px;padding:16px 16px 14px;background:linear-gradient(135deg,#1a1407,#0b0c10 70%);border-bottom:1px solid var(--g3)}
+.logo{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g3));display:grid;place-items:center;font:700 24px var(--serif);color:#2a1d00;box-shadow:0 0 18px #d9a52155}
+.hdr h1{margin:0;font:700 18px var(--serif);background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hdr p{margin:2px 0 0;font-size:11px;color:var(--m);letter-spacing:.8px;text-transform:uppercase}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;padding:10px 14px;background:#0b0c10ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--b)}
+.bar>*{flex:1}
+main{padding:14px;max-width:820px;margin:auto}section{display:none}section.on{display:block}
+.card{background:linear-gradient(160deg,var(--c2),var(--c));border:1px solid var(--b);border-radius:16px;padding:16px;margin-bottom:14px}
+h2{font:600 17px var(--serif);margin:4px 0 12px;color:var(--g1)}
+label{display:block;font-size:12px;color:var(--m);margin:12px 0 5px;letter-spacing:.4px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--b);border-radius:10px;background:#0f1015;color:var(--t);font-size:16px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--g2);box-shadow:0 0 0 3px #d9a52126}
+input[type=month],input[type=date],input[type=time]{color-scheme:dark}
 .row{display:flex;gap:10px}.row>*{flex:1}
-.btn{width:100%;margin-top:16px;padding:13px;border:0;border-radius:10px;background:var(--g);color:#fff;font-size:16px;font-weight:700}
-.btn:disabled{opacity:.5}
-.tot{margin-top:10px;padding:10px;border-radius:8px;background:var(--bg);font-weight:600}
-.st{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
-.st b{display:block}.st span{font-size:12px;color:var(--m)}.st div:last-child{text-align:right;font-size:13px}
-.pill{display:inline-block;background:var(--bg);border:1px solid var(--b);border-radius:20px;padding:2px 9px;font-size:12px;margin:2px 3px 0 0}
-.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sum .card{margin:0;text-align:center}.sum h3{margin:0;color:var(--g);font-size:22px}.sum p{margin:2px 0 0;font-size:12px;color:var(--m)}
-#modal{display:none;position:fixed;inset:0;background:#0009;z-index:9;overflow:auto}
-#modal .box{background:var(--bg);margin:20px auto;max-width:700px;border-radius:14px;padding:14px;width:calc(100% - 24px)}
-table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:6px 4px;border-bottom:1px solid var(--b);text-align:left}
-.wrap{overflow-x:auto}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;display:none;z-index:99}
+.btn{padding:13px 18px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--g1),var(--g2) 55%,var(--g3));color:#2a1d00;font-size:15px;font-weight:700;letter-spacing:.3px;box-shadow:0 6px 18px #d9a52133;cursor:pointer}
+.btn.full{width:100%;margin-top:16px}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.5}
+.btn.ghost{background:transparent;border:1px solid var(--g3);color:var(--g1);box-shadow:none}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{position:relative;overflow:hidden;border-radius:16px;padding:14px;border:1px solid var(--b);background:linear-gradient(150deg,#241c08,var(--c) 65%)}
+.kpi:nth-child(2){background:linear-gradient(150deg,#0e2a1d,var(--c) 65%)}.kpi:nth-child(3){background:linear-gradient(150deg,#14213d,var(--c) 65%)}.kpi:nth-child(4){background:linear-gradient(150deg,#2b1237,var(--c) 65%)}
+.kpi i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#ffffff14;font-size:18px}
+.kpi h3{margin:10px 0 0;font:700 26px var(--serif);color:var(--g1)}.kpi p{margin:2px 0 0;font-size:12px;color:var(--m)}.kpi small{font-size:11px;color:var(--grn)}
+.st{display:flex;align-items:center;gap:12px}.av{flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g3));display:grid;place-items:center;font-weight:700;color:#2a1d00}
+.st .in{flex:1;min-width:0}.st b{display:block;font-size:15px}.st span{font-size:12px;color:var(--m)}.st .rt{text-align:right;font-size:13px}.st .rt b{color:var(--g1);font-size:16px}
+.pb{height:5px;border-radius:5px;background:#ffffff12;margin-top:10px;overflow:hidden}.pb div{height:100%;background:linear-gradient(90deg,var(--g3),var(--g1))}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;border:1px solid var(--b);color:var(--m);margin:2px 3px 0 0}.pill.ok{color:var(--grn);border-color:#3fb97c55}.pill.no{color:var(--red);border-color:#e5534b55}
+.ent{display:flex;gap:12px;align-items:center}.dt{flex:none;width:48px;text-align:center;border-radius:12px;background:#ffffff0d;padding:6px 0}.dt b{display:block;font:700 19px var(--serif);color:var(--g1)}.dt span{font-size:11px;color:var(--m);text-transform:uppercase}
+.ei{flex:1;min-width:0}.ei b{display:block;font-size:14px}.ei span{display:block;font-size:12px;color:var(--m)}.ev{text-align:right;font-size:12px;color:var(--m)}.ev b{display:block;color:var(--g1);font-size:15px}
+.ac{display:flex;flex-direction:column;gap:6px}.ib{width:34px;height:34px;border-radius:10px;border:1px solid var(--b);background:#0f1015;color:var(--t);font-size:15px}.ib.d{color:var(--red)}
+.tot{margin-top:12px;padding:11px;border-radius:10px;background:#d9a5210f;border:1px dashed var(--g3);font-weight:600;color:var(--g1)}
+.sum{font-size:12px;color:var(--m);margin:0 2px 10px}
+.bn{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0e0f14f2;backdrop-filter:blur(10px);border-top:1px solid var(--g3);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:8}
+.bn button{flex:1;border:0;background:none;color:var(--m);font-size:11px;padding:6px 0}.bn button i{display:block;font-style:normal;font-size:20px}.bn button.on{color:var(--g1)}
+#modal{display:none;position:fixed;inset:0;background:#000b;z-index:20;overflow:auto}#modal .box{background:var(--bg);border:1px solid var(--g3);margin:16px auto;max-width:720px;border-radius:18px;padding:14px;width:calc(100% - 20px)}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:7px 4px;border-bottom:1px solid var(--b);text-align:left}th{color:var(--g1)}.wrap{overflow-x:auto}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--g2);color:#2a1d00;font-weight:600;padding:10px 20px;border-radius:24px;display:none;z-index:99}
+.emp{text-align:center;color:var(--m);padding:28px}
 </style></head><body>
-<header>Clarks Amer Hotel & Brij Convention Centre<small>ODC Duty & Comp Off Adjustment</small></header>
-<nav><button class="on" data-t="dash">Dashboard</button><button data-t="odc">ODC Entry</button><button data-t="adj">Adjustment</button></nav>
+<div class="hdr"><div class="logo">C</div><div><h1>Clarks Amer Hotel</h1><p>Brij Convention Centre · ODC & Comp Off</p></div></div>
+<div class="bar"><input type="month" id="mon"><input id="q" placeholder="🔍 Search staff / dept"></div>
 <main>
 <section id="dash" class="on">
- <div class="row"><div><label>Month</label><input type="month" id="mon"></div><div><label>Search / Dept</label><input id="q" placeholder="Name or Security/Driver"></div></div>
- <div class="sum" style="margin:12px 0"><div class="card"><h3 id="s1">0</h3><p>ODC Hrs</p></div><div class="card"><h3 id="s2">₹0</h3><p>ODC Amount</p></div><div class="card"><h3 id="s3">0</h3><p>Adjustment Hrs</p></div><div class="card"><h3 id="s4">0</h3><p>Adjustment Duty</p></div></div>
- <div id="list"></div>
+ <div class="kpis">
+  <div class="kpi"><i>⏱</i><h3 id="k1">0</h3><p>ODC Hours</p><small id="k1s"></small></div>
+  <div class="kpi"><i>💰</i><h3 id="k2">₹0</h3><p>ODC Earnings</p><small>₹500 / 8 hrs</small></div>
+  <div class="kpi"><i>🔄</i><h3 id="k3">0</h3><p>Adjustment Hours</p><small id="k3s"></small></div>
+  <div class="kpi"><i>🏅</i><h3 id="k4">0</h3><p>Adjustment Duty</p><small>Comp Off</small></div>
+ </div>
+ <h2>Staff Overview</h2><div id="list"><div class="emp">Loading…</div></div>
 </section>
-<section id="odc"><form class="card" onsubmit="return sub(event,'odc')">
+<section id="odc"><form class="card" id="f-odc" onsubmit="return sub(event,'odc')">
+ <h2 id="t-odc">New ODC Entry</h2><input type="hidden" name="eid">
  <label>Staff Name</label><select class="staff" name="empId" required></select>
  <label>Date</label><input type="date" name="date" required>
  <div class="row"><div><label>ODC In Time</label><input type="time" name="inTime" required></div><div><label>Out Time</label><input type="time" name="outTime" required></div></div>
- <div class="tot">Total Hrs: <span class="th">0</span> | Amount: ₹<span class="am">0</span></div>
+ <div class="tot">Total Hrs: <span class="th">0</span> · Duty: <span class="du">0</span> · ₹<span class="am">0</span></div>
  <label>Remarks</label><textarea name="remarks" rows="2"></textarea>
- <button class="btn">Submit</button></form></section>
-<section id="adj"><form class="card" onsubmit="return sub(event,'adj')">
+ <button class="btn full">Submit</button><button type="button" class="btn ghost full" style="display:none" onclick="reset('odc')">Cancel Edit</button></form>
+ <h2>ODC Entries</h2><div class="sum" id="sum-odc"></div><div id="l-odc"></div></section>
+<section id="adj"><form class="card" id="f-adj" onsubmit="return sub(event,'adj')">
+ <h2 id="t-adj">New Adjustment Entry</h2><input type="hidden" name="eid">
  <label>Staff Name</label><select class="staff" name="empId" required></select>
  <label>Date</label><input type="date" name="date" required>
  <div class="row"><div><label>Adjustment In Time</label><input type="time" name="inTime" required></div><div><label>Out Time</label><input type="time" name="outTime" required></div></div>
- <div class="tot">Total Hrs: <span class="th">0</span> | Duty: <span class="du">0</span></div>
+ <div class="tot">Total Hrs: <span class="th">0</span> · Duty: <span class="du">0</span></div>
  <label>Type</label><select name="adjType"><option>Weekly Off Duty</option><option>Other</option></select>
  <label>Remarks</label><textarea name="remarks" rows="2"></textarea>
- <button class="btn">Submit</button></form></section>
+ <button class="btn full">Submit</button><button type="button" class="btn ghost full" style="display:none" onclick="reset('adj')">Cancel Edit</button></form>
+ <h2>Adjustment Entries</h2><div class="sum" id="sum-adj"></div><div id="l-adj"></div></section>
+<section id="stf"><form class="card" id="f-stf" onsubmit="return subStaff(event)">
+ <h2 id="t-stf">Add Staff</h2><input type="hidden" name="empId">
+ <label>Staff Name</label><input name="staffName" required>
+ <div class="row"><div><label>Department</label><select name="department"><option>Security</option><option>Driver</option><option>Other</option></select></div><div><label>Designation</label><input name="designation"></div></div>
+ <div class="row"><div><label>Mobile</label><input name="mobile" type="tel"></div><div><label>Joining Date</label><input name="joiningDate" type="date"></div></div>
+ <div class="row"><div><label>Weekly Off</label><select name="weeklyOff"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div><div><label>Shift</label><select name="shift"><option>Day</option><option>Night</option><option>General</option></select></div></div>
+ <label>Address</label><input name="address">
+ <label>Status</label><select name="status"><option>Active</option><option>Inactive</option></select>
+ <button class="btn full">Save Staff</button><button type="button" class="btn ghost full" style="display:none" onclick="reset('stf')">Cancel Edit</button></form>
+ <h2>All Staff</h2><div id="l-stf"></div></section>
 </main>
+<nav class="bn"><button class="on" data-t="dash"><i>🏠</i>Dashboard</button><button data-t="odc"><i>⏱</i>ODC</button><button data-t="adj"><i>🔄</i>Adjustment</button><button data-t="stf"><i>👥</i>Staff</button></nav>
 <div id="modal" onclick="if(event.target==this)this.style.display='none'"><div class="box" id="mbox"></div></div>
 <div class="toast" id="toast"></div>
 <script>
-// ====== Apps Script Web App URL ======
-const API = "https://script.google.com/macros/s/AKfycbyFnFN_ynA_vMZGbie3YCjwFVqUvioaKgCNo9KFYaOtT-uWjSWYQJUNzB71pVI6RR3g/exec";
-// =============================================================
-let D = {staff:[],odc:[],adj:[],rate:500,dutyHrs:8};
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const n = v => +v || 0, r2 = v => Math.round(v*100)/100;
-function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
-$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button,section').forEach(e=>e.classList.remove('on'));b.classList.add('on');$('#'+b.dataset.t).classList.add('on')});
-$('#mon').value = new Date().toISOString().slice(0,7);
-$('#mon').onchange = $('#q').oninput = render;
-$$('input[type=date]').forEach(i=>i.value=new Date().toISOString().slice(0,10));
-
+const API="https://script.google.com/macros/s/AKfycbyFnFN_ynA_vMZGbie3YCjwFVqUvioaKgCNo9KFYaOtT-uWjSWYQJUNzB71pVI6RR3g/exec";
+let D={staff:[],odc:[],adj:[],rate:500,dutyHrs:8},first=true;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const n=v=>+v||0,r2=v=>Math.round(v*100)/100,MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nD=v=>{const m=String(v||'').match(/^\d{4}-\d{2}-\d{2}/);return m?m[0]:''},nT=v=>{const m=String(v||'').match(/(\d{2}:\d{2})/);return m?m[1]:''};
+const fD=v=>{const d=nD(v);return d?d.split('-').reverse().join('-'):(v||'-')};
+const inM=(d,m)=>!m||String(d).startsWith(m);
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2500)}
+function go(t){$$('.bn button,section').forEach(e=>e.classList.remove('on'));$(`.bn [data-t=${t}]`).classList.add('on');$('#'+t).classList.add('on');scrollTo(0,0)}
+$$('.bn button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+$('#mon').value=new Date().toISOString().slice(0,7);$('#mon').onchange=$('#q').oninput=render;
+$$('input[type=date]').forEach(i=>{if(i.form.id!='f-stf')i.value=new Date().toISOString().slice(0,10)});
+async function post(p){return (await fetch(API,{method:'POST',body:JSON.stringify(p)})).json()}
 async function load(){
-  try{ const r = await fetch(API); D = await r.json(); if(!D.ok) throw D.error; }
-  catch(e){ toast('Data load error: '+e); return; }
-  const act = D.staff.filter(s=>String(s.Status).toLowerCase()!=='inactive');
-  const all=D.odc.concat(D.adj),cm=$('#mon').value;
-  if(!all.some(e=>String(e.Date).startsWith(cm))){const ms=all.map(e=>String(e.Date).slice(0,7)).filter(Boolean).sort();if(ms.length)$('#mon').value=ms[ms.length-1];}
-  $$('.staff').forEach(s=>s.innerHTML='<option value="">-- Select --</option>'+act.map(x=>`<option value="${x['Emp ID']}">${x.Name} (${x.Department})</option>`).join(''));
+  try{D=await(await fetch(API)).json();if(!D.ok)throw D.error}catch(e){toast('Load error: '+e);return}
+  if(first){first=false;const all=D.odc.concat(D.adj),cm=$('#mon').value;
+    if(!all.some(e=>String(e.Date).startsWith(cm))){const ms=all.map(e=>nD(e.Date).slice(0,7)).filter(Boolean).sort();if(ms.length)$('#mon').value=ms[ms.length-1]}}
+  $$('.staff').forEach(s=>{const v=s.value;s.innerHTML='<option value="">-- Select --</option>'+D.staff.filter(x=>String(x.Status).toLowerCase()!=='inactive').map(x=>`<option value="${esc(x['Emp ID'])}">${esc(x.Name)} (${esc(x.Department)})</option>`).join('');s.value=v});
   render();
 }
-const inM = (d,m) => !m || String(d).startsWith(m);
 function tot(list,id,m){const l=list.filter(e=>e['Emp ID']==id&&inM(e.Date,m));return{hrs:r2(l.reduce((a,e)=>a+n(e['Total Hrs']),0)),duty:r2(l.reduce((a,e)=>a+n(e.Duty),0)),amt:Math.round(l.reduce((a,e)=>a+n(e.Amount),0))}}
-function render(){
-  const m=$('#mon').value,q=$('#q').value.toLowerCase();let a=0,b=0,c=0,d=0;
-  const h=D.staff.filter(s=>(s.Name+s.Department+s.Designation).toLowerCase().includes(q)).map(s=>{
-    const o=tot(D.odc,s['Emp ID'],m),j=tot(D.adj,s['Emp ID'],m);a+=o.hrs;b+=o.amt;c+=j.hrs;d+=j.duty;
-    return `<div class="card st" onclick="detail('${s['Emp ID']}')"><div><b>${s.Name}</b><span>${s.Department} • ${s['Emp ID']}</span></div><div>ODC: <b style="display:inline">${o.hrs}h</b> (${o.duty} duty) ₹${o.amt}<br>Adj: <b style="display:inline">${j.hrs}h</b> (${j.duty} duty)</div></div>`}).join('');
-  $('#list').innerHTML=h||'<p>No staff found</p>';
-  $('#s1').textContent=r2(a);$('#s2').textContent='₹'+b;$('#s3').textContent=r2(c);$('#s4').textContent=r2(d);
+function render(){renderDash();entries('odc');entries('adj');renderStaff()}
+function renderDash(){
+  const m=$('#mon').value,q=$('#q').value.toLowerCase();let a=0,ad=0,b=0,c=0,d=0,rows=[];
+  D.staff.filter(s=>(s.Name+s.Department+s.Designation).toLowerCase().includes(q)).forEach(s=>{const o=tot(D.odc,s['Emp ID'],m),j=tot(D.adj,s['Emp ID'],m);a+=o.hrs;ad+=o.duty;b+=o.amt;c+=j.hrs;d+=j.duty;rows.push([s,o,j])});
+  const mx=Math.max(1,...rows.map(r=>r[1].hrs));
+  $('#list').innerHTML=rows.map(([s,o,j])=>`<div class="card" onclick="detail('${esc(s['Emp ID'])}')"><div class="st"><div class="av">${esc(String(s.Name).trim().slice(0,1).toUpperCase())}</div><div class="in"><b>${esc(s.Name)}</b><span>${esc(s.Department)} · ${esc(s['Emp ID'])}</span></div><div class="rt"><b>₹${o.amt}</b>${o.hrs}h · ${o.duty} duty<br><span>Adj ${j.hrs}h · ${j.duty} duty</span></div></div><div class="pb"><div style="width:${o.hrs/mx*100}%"></div></div></div>`).join('')||'<div class="emp">No staff found</div>';
+  $('#k1').textContent=r2(a);$('#k1s').textContent=r2(ad)+' duty';$('#k2').textContent='₹'+b;$('#k3').textContent=r2(c);$('#k4').textContent=r2(d);
 }
-const fv=(c,v)=>{v=v??'';if(c==='Date'||c==='Joining Date'){const m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+'-'+m[2]+'-'+m[1]:v}if(c==='In Time'||c==='Out Time'){const m=String(v).match(/(\d{2}:\d{2})/);return m?m[1]:v}return v};
+function entries(k){
+  const m=$('#mon').value,q=$('#q').value.toLowerCase();
+  const l=D[k].filter(e=>inM(e.Date,m)&&String(e['Staff Name']).toLowerCase().includes(q)).sort((x,y)=>nD(y.Date).localeCompare(nD(x.Date))||nT(y['In Time']).localeCompare(nT(x['In Time'])));
+  $('#sum-'+k).textContent=`${l.length} entries · ${r2(l.reduce((a,e)=>a+n(e['Total Hrs']),0))} hrs`+(k=='odc'?` · ₹${Math.round(l.reduce((a,e)=>a+n(e.Amount),0))}`:'');
+  $('#l-'+k).innerHTML=l.map(e=>{const d=nD(e.Date).split('-');return `<div class="card ent"><div class="dt"><b>${d[2]||'-'}</b><span>${MN[n(d[1])-1]||''}</span></div><div class="ei"><b>${esc(e['Staff Name'])}</b><span>${nT(e['In Time'])} → ${nT(e['Out Time'])} · ${e['Total Hrs']}h</span><span>${esc(e.Remarks)}</span></div><div class="ev"><b>${k=='odc'?'₹'+e.Amount:esc(e.Type)}</b>${e.Duty} duty</div><div class="ac"><button class="ib" onclick="editE('${k}','${esc(e['Entry ID'])}')">✎</button><button class="ib d" onclick="del('${k}','${esc(e['Entry ID'])}')">🗑</button></div></div>`}).join('')||'<div class="emp">No entries for this month</div>';
+}
+function renderStaff(){
+  const q=$('#q').value.toLowerCase();
+  $('#l-stf').innerHTML=D.staff.filter(s=>(s.Name+s.Department+s['Emp ID']).toLowerCase().includes(q)).map(s=>`<div class="card"><div class="st"><div class="av">${esc(String(s.Name).trim().slice(0,1).toUpperCase())}</div><div class="in"><b>${esc(s.Name)}</b><span>${esc(s['Emp ID'])} · ${esc(s.Department)} · ${esc(s.Designation)}</span><br><span class="pill ${String(s.Status).toLowerCase()=='inactive'?'no':'ok'}">${esc(s.Status)}</span><span class="pill">Off: ${esc(s['Weekly Off'])}</span><span class="pill">${esc(s.Shift)}</span></div><div class="ac"><button class="ib" onclick="editS('${esc(s['Emp ID'])}')">✎</button><button class="ib d" onclick="del('staff','${esc(s['Emp ID'])}')">🗑</button></div></div></div>`).join('')||'<div class="emp">No staff</div>';
+}
 function detail(id){
-  const s=D.staff.find(x=>x['Emp ID']==id),m=$('#mon').value;
-  const o=tot(D.odc,id,m),j=tot(D.adj,id,m);
-  const tb=(l,cols)=>`<div class="wrap"><table><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${l.map(e=>`<tr>${cols.map(c=>`<td>${fv(c,e[c])}</td>`).join('')}</tr>`).join('')||'<tr><td colspan=9>No entries</td></tr>'}</table></div>`;
-  const f=l=>l.filter(e=>e['Emp ID']==id&&inM(e.Date,m)).sort((x,y)=>y.Date>x.Date?1:-1);
-  $('#mbox').innerHTML=`<div class="st"><h3 style="margin:0">${s.Name}</h3><button onclick="$('#modal').style.display='none'" style="border:0;background:none;font-size:24px;color:var(--t)">×</button></div>
-  <div class="card">${['Emp ID','Department','Designation','Mobile','Joining Date','Weekly Off','Shift','Status','Address'].map(k=>`<span class="pill">${k}: <b>${fv(k,s[k])||'-'}</b></span>`).join('')}</div>
-  <div class="card"><b>${m||'All time'}</b><br>ODC: ${o.hrs} hrs = ${o.duty} duty = ₹${o.amt}<br>Comp Off Adjustment: ${j.hrs} hrs = ${j.duty} duty</div>
-  <h4>ODC Entries</h4>${tb(f(D.odc),['Date','In Time','Out Time','Total Hrs','Duty','Amount','Remarks'])}
-  <h4>Adjustment Entries</h4>${tb(f(D.adj),['Date','In Time','Out Time','Total Hrs','Duty','Type','Remarks'])}`;
+  const s=D.staff.find(x=>x['Emp ID']==id),m=$('#mon').value,o=tot(D.odc,id,m),j=tot(D.adj,id,m);
+  const f=l=>l.filter(e=>e['Emp ID']==id&&inM(e.Date,m)).sort((x,y)=>nD(y.Date).localeCompare(nD(x.Date)));
+  const tb=(l,c)=>`<div class="wrap"><table><tr>${c.map(x=>`<th>${x}</th>`).join('')}</tr>${l.map(e=>`<tr>${c.map(x=>`<td>${x=='Date'?fD(e[x]):/Time/.test(x)?nT(e[x]):esc(e[x])}</td>`).join('')}</tr>`).join('')||'<tr><td colspan=7>No entries</td></tr>'}</table></div>`;
+  $('#mbox').innerHTML=`<div class="st"><h2 style="flex:1;margin:0">${esc(s.Name)}</h2><button class="ib" onclick="$('#modal').style.display='none'">✕</button></div>
+  <div class="card" style="margin-top:12px">${['Emp ID','Department','Designation','Mobile','Joining Date','Weekly Off','Shift','Status','Address'].map(k=>`<span class="pill">${k}: <b style="color:var(--t)">${k=='Joining Date'?fD(s[k]):esc(s[k]||'-')}</b></span>`).join('')}</div>
+  <div class="kpis"><div class="kpi"><h3>${o.hrs}h</h3><p>ODC · ${o.duty} duty</p></div><div class="kpi"><h3>₹${o.amt}</h3><p>ODC Amount</p></div><div class="kpi"><h3>${j.hrs}h</h3><p>Adjustment Hrs</p></div><div class="kpi"><h3>${j.duty}</h3><p>Adjustment Duty</p></div></div>
+  <h2>ODC Entries</h2>${tb(f(D.odc),['Date','In Time','Out Time','Total Hrs','Duty','Amount','Remarks'])}<h2 style="margin-top:16px">Adjustment Entries</h2>${tb(f(D.adj),['Date','In Time','Out Time','Total Hrs','Duty','Type','Remarks'])}`;
   $('#modal').style.display='block';
 }
 function calc(f){
-  const a=f.inTime.value,b=f.outTime.value;if(!a||!b)return 0;
+  const a=f.elements.inTime.value,b=f.elements.outTime.value;if(!a||!b)return;
   const t=x=>x.split(':')[0]*60+ +x.split(':')[1];let mm=t(b)-t(a);if(mm<=0)mm+=1440;
-  const h=r2(mm/60),du=r2(h/D.dutyHrs);
-  f.querySelector('.th').textContent=h;
-  if(f.querySelector('.am'))f.querySelector('.am').textContent=Math.round(du*D.rate);
-  if(f.querySelector('.du'))f.querySelector('.du').textContent=du;
+  const h=r2(mm/60),du=r2(h/D.dutyHrs);f.querySelector('.th').textContent=h;f.querySelector('.du').textContent=du;
+  const am=f.querySelector('.am');if(am)am.textContent=Math.round(du*D.rate);
 }
-$$('form').forEach(f=>f.addEventListener('input',()=>calc(f)));
-async function sub(e,type){
-  e.preventDefault();const f=e.target,btn=f.querySelector('.btn');
-  const p={type};new FormData(f).forEach((v,k)=>p[k]=v);
-  btn.disabled=true;btn.textContent='Saving...';
-  try{const r=await(await fetch(API,{method:'POST',body:JSON.stringify(p)})).json();
-    if(!r.ok)throw r.error;toast('Saved ✓ '+r.total+' hrs');
-    f.querySelector('[name=inTime]').value='';f.querySelector('[name=outTime]').value='';f.remarks.value='';calc(f);await load();
-  }catch(x){toast('Error: '+x)}
-  btn.disabled=false;btn.textContent='Submit';return false;
+$$('#f-odc,#f-adj').forEach(f=>f.addEventListener('input',()=>calc(f)));
+function setMode(k,ed){const f=$('#f-'+k);$('#t-'+k).textContent=ed?'Edit '+({odc:'ODC Entry',adj:'Adjustment Entry',stf:'Staff'}[k]):({odc:'New ODC Entry',adj:'New Adjustment Entry',stf:'Add Staff'}[k]);f.querySelector('.btn.full').textContent=ed?'Update':(k=='stf'?'Save Staff':'Submit');f.querySelector('.ghost').style.display=ed?'block':'none'}
+function reset(k){const f=$('#f-'+k);f.reset();f.elements[k=='stf'?'empId':'eid'].value='';if(k!='stf'){f.elements.date.value=new Date().toISOString().slice(0,10);f.querySelector('.th').textContent=0;f.querySelector('.du').textContent=0}setMode(k,false)}
+function editE(k,id){const e=D[k].find(x=>x['Entry ID']==id),f=$('#f-'+k).elements;
+  f.eid.value=id;f.empId.value=e['Emp ID'];f.date.value=nD(e.Date);f.inTime.value=nT(e['In Time']);f.outTime.value=nT(e['Out Time']);f.remarks.value=e.Remarks||'';if(k=='adj')f.adjType.value=e.Type||'Other';
+  calc($('#f-'+k));setMode(k,true);scrollTo({top:0,behavior:'smooth'})}
+function editS(id){const s=D.staff.find(x=>x['Emp ID']==id),f=$('#f-stf').elements;
+  f.empId.value=id;f.staffName.value=s.Name;f.department.value=s.Department;f.designation.value=s.Designation||'';f.mobile.value=s.Mobile||'';f.joiningDate.value=nD(s['Joining Date']);f.weeklyOff.value=s['Weekly Off']||'Monday';f.shift.value=s.Shift||'Day';f.address.value=s.Address||'';f.status.value=s.Status||'Active';
+  setMode('stf',true);scrollTo({top:0,behavior:'smooth'})}
+async function save(f,p,k){
+  const b=f.querySelector('.btn.full'),t=b.textContent;b.disabled=true;b.textContent='Saving...';
+  try{const r=await post(p);if(!r.ok)throw r.error;toast('Saved ✓');reset(k);await load()}catch(x){toast('Error: '+x)}
+  b.disabled=false;b.textContent=t;
+}
+function sub(e,k){e.preventDefault();const f=e.target,p={action:'saveEntry',kind:k};new FormData(f).forEach((v,x)=>p[x=='eid'?'id':x]=v);save(f,p,k);return false}
+function subStaff(e){e.preventDefault();const p={action:'saveStaff'};new FormData(e.target).forEach((v,x)=>p[x]=v);save(e.target,p,'stf');return false}
+async function del(k,id){
+  if(!confirm('Kya aap sach me delete karna chahte hain?'))return;
+  try{const r=await post({action:'delete',kind:k,id});if(!r.ok)throw r.error;toast('Deleted');await load()}catch(x){toast('Error: '+x)}
 }
 load();
 </script></body></html>
