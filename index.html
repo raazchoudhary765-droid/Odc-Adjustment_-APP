@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clarks Amer - ODC & Comp Off</title>
+<style>
+:root{--g:#c98f00;--bg:#faf8f3;--c:#fff;--t:#222;--m:#777;--b:#e6dfcf}
+@media(prefers-color-scheme:dark){:root{--bg:#161512;--c:#221f1a;--t:#f1ece0;--m:#a39b88;--b:#3a352b}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--t)}
+header{background:var(--g);color:#fff;padding:14px 16px;font-weight:700;font-size:18px}
+header small{display:block;font-weight:400;opacity:.9;font-size:12px}
+nav{display:flex;position:sticky;top:0;background:var(--c);border-bottom:1px solid var(--b)}
+nav button{flex:1;padding:12px 4px;border:0;background:none;color:var(--m);font-weight:600;border-bottom:3px solid transparent}
+nav button.on{color:var(--g);border-color:var(--g)}
+main{padding:14px;max-width:760px;margin:auto}section{display:none}section.on{display:block}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--m);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t);font-size:16px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.btn{width:100%;margin-top:16px;padding:13px;border:0;border-radius:10px;background:var(--g);color:#fff;font-size:16px;font-weight:700}
+.btn:disabled{opacity:.5}
+.tot{margin-top:10px;padding:10px;border-radius:8px;background:var(--bg);font-weight:600}
+.st{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
+.st b{display:block}.st span{font-size:12px;color:var(--m)}.st div:last-child{text-align:right;font-size:13px}
+.pill{display:inline-block;background:var(--bg);border:1px solid var(--b);border-radius:20px;padding:2px 9px;font-size:12px;margin:2px 3px 0 0}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sum .card{margin:0;text-align:center}.sum h3{margin:0;color:var(--g);font-size:22px}.sum p{margin:2px 0 0;font-size:12px;color:var(--m)}
+#modal{display:none;position:fixed;inset:0;background:#0009;z-index:9;overflow:auto}
+#modal .box{background:var(--bg);margin:20px auto;max-width:700px;border-radius:14px;padding:14px;width:calc(100% - 24px)}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:6px 4px;border-bottom:1px solid var(--b);text-align:left}
+.wrap{overflow-x:auto}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;display:none;z-index:99}
+</style></head><body>
+<header>Clarks Amer Hotel & Brij Convention Centre<small>ODC Duty & Comp Off Adjustment</small></header>
+<nav><button class="on" data-t="dash">Dashboard</button><button data-t="odc">ODC Entry</button><button data-t="adj">Adjustment</button></nav>
+<main>
+<section id="dash" class="on">
+ <div class="row"><div><label>Month</label><input type="month" id="mon"></div><div><label>Search / Dept</label><input id="q" placeholder="Name or Security/Driver"></div></div>
+ <div class="sum" style="margin:12px 0"><div class="card"><h3 id="s1">0</h3><p>ODC Hrs</p></div><div class="card"><h3 id="s2">₹0</h3><p>ODC Amount</p></div><div class="card"><h3 id="s3">0</h3><p>Adjustment Hrs</p></div><div class="card"><h3 id="s4">0</h3><p>Adjustment Duty</p></div></div>
+ <div id="list"></div>
+</section>
+<section id="odc"><form class="card" onsubmit="return sub(event,'odc')">
+ <label>Staff Name</label><select class="staff" name="empId" required></select>
+ <label>Date</label><input type="date" name="date" required>
+ <div class="row"><div><label>ODC In Time</label><input type="time" name="inTime" required></div><div><label>Out Time</label><input type="time" name="outTime" required></div></div>
+ <div class="tot">Total Hrs: <span class="th">0</span> | Amount: ₹<span class="am">0</span></div>
+ <label>Remarks</label><textarea name="remarks" rows="2"></textarea>
+ <button class="btn">Submit</button></form></section>
+<section id="adj"><form class="card" onsubmit="return sub(event,'adj')">
+ <label>Staff Name</label><select class="staff" name="empId" required></select>
+ <label>Date</label><input type="date" name="date" required>
+ <div class="row"><div><label>Adjustment In Time</label><input type="time" name="inTime" required></div><div><label>Out Time</label><input type="time" name="outTime" required></div></div>
+ <div class="tot">Total Hrs: <span class="th">0</span> | Duty: <span class="du">0</span></div>
+ <label>Type</label><select name="adjType"><option>Weekly Off Duty</option><option>Other</option></select>
+ <label>Remarks</label><textarea name="remarks" rows="2"></textarea>
+ <button class="btn">Submit</button></form></section>
+</main>
+<div id="modal" onclick="if(event.target==this)this.style.display='none'"><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+// ====== Apps Script Web App URL ======
+const API = "https://script.google.com/macros/s/AKfycbyFnFN_ynA_vMZGbie3YCjwFVqUvioaKgCNo9KFYaOtT-uWjSWYQJUNzB71pVI6RR3g/exec";
+// =============================================================
+let D = {staff:[],odc:[],adj:[],rate:500,dutyHrs:8};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const n = v => +v || 0, r2 = v => Math.round(v*100)/100;
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button,section').forEach(e=>e.classList.remove('on'));b.classList.add('on');$('#'+b.dataset.t).classList.add('on')});
+$('#mon').value = new Date().toISOString().slice(0,7);
+$('#mon').onchange = $('#q').oninput = render;
+$$('input[type=date]').forEach(i=>i.value=new Date().toISOString().slice(0,10));
+
+async function load(){
+  try{ const r = await fetch(API); D = await r.json(); if(!D.ok) throw D.error; }
+  catch(e){ toast('Data load error: '+e); return; }
+  const act = D.staff.filter(s=>String(s.Status).toLowerCase()!=='inactive');
+  $$('.staff').forEach(s=>s.innerHTML='<option value="">-- Select --</option>'+act.map(x=>`<option value="${x['Emp ID']}">${x.Name} (${x.Department})</option>`).join(''));
+  render();
+}
+const inM = (d,m) => !m || String(d).startsWith(m);
+function tot(list,id,m){const l=list.filter(e=>e['Emp ID']==id&&inM(e.Date,m));return{hrs:r2(l.reduce((a,e)=>a+n(e['Total Hrs']),0)),duty:r2(l.reduce((a,e)=>a+n(e.Duty),0)),amt:Math.round(l.reduce((a,e)=>a+n(e.Amount),0))}}
+function render(){
+  const m=$('#mon').value,q=$('#q').value.toLowerCase();let a=0,b=0,c=0,d=0;
+  const h=D.staff.filter(s=>(s.Name+s.Department+s.Designation).toLowerCase().includes(q)).map(s=>{
+    const o=tot(D.odc,s['Emp ID'],m),j=tot(D.adj,s['Emp ID'],m);a+=o.hrs;b+=o.amt;c+=j.hrs;d+=j.duty;
+    return `<div class="card st" onclick="detail('${s['Emp ID']}')"><div><b>${s.Name}</b><span>${s.Department} • ${s['Emp ID']}</span></div><div>ODC: <b style="display:inline">${o.hrs}h</b> (${o.duty} duty) ₹${o.amt}<br>Adj: <b style="display:inline">${j.hrs}h</b> (${j.duty} duty)</div></div>`}).join('');
+  $('#list').innerHTML=h||'<p>No staff found</p>';
+  $('#s1').textContent=r2(a);$('#s2').textContent='₹'+b;$('#s3').textContent=r2(c);$('#s4').textContent=r2(d);
+}
+function detail(id){
+  const s=D.staff.find(x=>x['Emp ID']==id),m=$('#mon').value;
+  const o=tot(D.odc,id,m),j=tot(D.adj,id,m);
+  const tb=(l,cols)=>`<div class="wrap"><table><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${l.map(e=>`<tr>${cols.map(c=>`<td>${e[c]??''}</td>`).join('')}</tr>`).join('')||'<tr><td colspan=9>No entries</td></tr>'}</table></div>`;
+  const f=l=>l.filter(e=>e['Emp ID']==id&&inM(e.Date,m)).sort((x,y)=>y.Date>x.Date?1:-1);
+  $('#mbox').innerHTML=`<div class="st"><h3 style="margin:0">${s.Name}</h3><button onclick="$('#modal').style.display='none'" style="border:0;background:none;font-size:24px;color:var(--t)">×</button></div>
+  <div class="card">${['Emp ID','Department','Designation','Mobile','Joining Date','Weekly Off','Shift','Status','Address'].map(k=>`<span class="pill">${k}: <b>${s[k]||'-'}</b></span>`).join('')}</div>
+  <div class="card"><b>${m||'All time'}</b><br>ODC: ${o.hrs} hrs = ${o.duty} duty = ₹${o.amt}<br>Comp Off Adjustment: ${j.hrs} hrs = ${j.duty} duty</div>
+  <h4>ODC Entries</h4>${tb(f(D.odc),['Date','In Time','Out Time','Total Hrs','Duty','Amount','Remarks'])}
+  <h4>Adjustment Entries</h4>${tb(f(D.adj),['Date','In Time','Out Time','Total Hrs','Duty','Type','Remarks'])}`;
+  $('#modal').style.display='block';
+}
+function calc(f){
+  const a=f.inTime.value,b=f.outTime.value;if(!a||!b)return 0;
+  const t=x=>x.split(':')[0]*60+ +x.split(':')[1];let mm=t(b)-t(a);if(mm<=0)mm+=1440;
+  const h=r2(mm/60),du=r2(h/D.dutyHrs);
+  f.querySelector('.th').textContent=h;
+  if(f.querySelector('.am'))f.querySelector('.am').textContent=Math.round(du*D.rate);
+  if(f.querySelector('.du'))f.querySelector('.du').textContent=du;
+}
+$$('form').forEach(f=>f.addEventListener('input',()=>calc(f)));
+async function sub(e,type){
+  e.preventDefault();const f=e.target,btn=f.querySelector('.btn');
+  const p={type};new FormData(f).forEach((v,k)=>p[k]=v);
+  btn.disabled=true;btn.textContent='Saving...';
+  try{const r=await(await fetch(API,{method:'POST',body:JSON.stringify(p)})).json();
+    if(!r.ok)throw r.error;toast('Saved ✓ '+r.total+' hrs');
+    f.querySelector('[name=inTime]').value='';f.querySelector('[name=outTime]').value='';f.remarks.value='';calc(f);await load();
+  }catch(x){toast('Error: '+x)}
+  btn.disabled=false;btn.textContent='Submit';return false;
+}
+load();
+</script></body></html>
