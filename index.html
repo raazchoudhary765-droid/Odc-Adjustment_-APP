@@ -71,6 +71,8 @@ async function load(){
   try{ const r = await fetch(API); D = await r.json(); if(!D.ok) throw D.error; }
   catch(e){ toast('Data load error: '+e); return; }
   const act = D.staff.filter(s=>String(s.Status).toLowerCase()!=='inactive');
+  const all=D.odc.concat(D.adj),cm=$('#mon').value;
+  if(!all.some(e=>String(e.Date).startsWith(cm))){const ms=all.map(e=>String(e.Date).slice(0,7)).filter(Boolean).sort();if(ms.length)$('#mon').value=ms[ms.length-1];}
   $$('.staff').forEach(s=>s.innerHTML='<option value="">-- Select --</option>'+act.map(x=>`<option value="${x['Emp ID']}">${x.Name} (${x.Department})</option>`).join(''));
   render();
 }
@@ -84,13 +86,14 @@ function render(){
   $('#list').innerHTML=h||'<p>No staff found</p>';
   $('#s1').textContent=r2(a);$('#s2').textContent='₹'+b;$('#s3').textContent=r2(c);$('#s4').textContent=r2(d);
 }
+const fv=(c,v)=>{v=v??'';if(c==='Date'||c==='Joining Date'){const m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+'-'+m[2]+'-'+m[1]:v}if(c==='In Time'||c==='Out Time'){const m=String(v).match(/(\d{2}:\d{2})/);return m?m[1]:v}return v};
 function detail(id){
   const s=D.staff.find(x=>x['Emp ID']==id),m=$('#mon').value;
   const o=tot(D.odc,id,m),j=tot(D.adj,id,m);
-  const tb=(l,cols)=>`<div class="wrap"><table><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${l.map(e=>`<tr>${cols.map(c=>`<td>${e[c]??''}</td>`).join('')}</tr>`).join('')||'<tr><td colspan=9>No entries</td></tr>'}</table></div>`;
+  const tb=(l,cols)=>`<div class="wrap"><table><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${l.map(e=>`<tr>${cols.map(c=>`<td>${fv(c,e[c])}</td>`).join('')}</tr>`).join('')||'<tr><td colspan=9>No entries</td></tr>'}</table></div>`;
   const f=l=>l.filter(e=>e['Emp ID']==id&&inM(e.Date,m)).sort((x,y)=>y.Date>x.Date?1:-1);
   $('#mbox').innerHTML=`<div class="st"><h3 style="margin:0">${s.Name}</h3><button onclick="$('#modal').style.display='none'" style="border:0;background:none;font-size:24px;color:var(--t)">×</button></div>
-  <div class="card">${['Emp ID','Department','Designation','Mobile','Joining Date','Weekly Off','Shift','Status','Address'].map(k=>`<span class="pill">${k}: <b>${s[k]||'-'}</b></span>`).join('')}</div>
+  <div class="card">${['Emp ID','Department','Designation','Mobile','Joining Date','Weekly Off','Shift','Status','Address'].map(k=>`<span class="pill">${k}: <b>${fv(k,s[k])||'-'}</b></span>`).join('')}</div>
   <div class="card"><b>${m||'All time'}</b><br>ODC: ${o.hrs} hrs = ${o.duty} duty = ₹${o.amt}<br>Comp Off Adjustment: ${j.hrs} hrs = ${j.duty} duty</div>
   <h4>ODC Entries</h4>${tb(f(D.odc),['Date','In Time','Out Time','Total Hrs','Duty','Amount','Remarks'])}
   <h4>Adjustment Entries</h4>${tb(f(D.adj),['Date','In Time','Out Time','Total Hrs','Duty','Type','Remarks'])}`;
